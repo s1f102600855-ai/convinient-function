@@ -21,7 +21,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20261207-content" />
   <script src="calendar.js" defer></script>
 
   <script type="application/ld+json">
@@ -82,6 +82,7 @@
   </script>
 </head>
 <body class="tool-page calendar-page">
+  <a class="skip-link" href="#main-content">本文へ移動</a>
   <header class="site-header compact">
     <nav class="site-nav" aria-label="主要ナビゲーション">
       <a href="./">ホーム</a>
@@ -91,6 +92,11 @@
       <a href="pdf-to-jpeg.html">PDFをJPEGに変換</a>
       <a href="code-editor.html">Webコードエディター</a>
       <a href="python-editor.html">Pythonエディター</a>
+    </nav>
+    <nav class="site-info-nav" aria-label="サイト情報">
+      <a href="guide.html">使い方ガイド</a>
+      <a href="about.html">このサイトについて</a>
+      <a href="contact.html">お問い合わせ</a>
       <a href="privacy.html">プライバシー</a>
     </nav>
 
@@ -101,7 +107,7 @@
     </div>
   </header>
 
-  <main class="calendar-main">
+  <main id="main-content" class="calendar-main">
     <section class="memo-safety-note" aria-label="カレンダーの保存について">
       <strong>保存について</strong>
       <p>予定はこの端末のブラウザ内に保存されます。Google連携を行うと、選択した予定内容がGoogleカレンダーとの同期に使われます。重要な予定はバックアップ保存もご利用ください。</p>
@@ -227,6 +233,7 @@
 
       <div id="eventList" class="event-list" aria-live="polite"></div>
     </section>
+    <aside class="tool-guide-link" aria-label="使い方の補足"><strong>操作や保存方法を確認する</strong><p>予定の登録と、バックアップを別のブラウザへ移す方法を確認できます。</p><a href="guide.html#calendar">このツールの使い方ガイドへ →</a></aside>
   </main>
 
   <section class="seo-content" aria-labelledby="calendar-guide-heading">
@@ -266,5 +273,10 @@
       </article>
     </div>
   </section>
+  <footer class="site-footer">
+    <a class="footer-brand" href="./">便利サイト</a>
+    <nav aria-label="フッターナビゲーション"><a href="guide.html">使い方ガイド</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a><a href="privacy.html">プライバシー</a></nav>
+    <p>ブラウザで使う、日々の作業と学習のための無料ツール。</p>
+  </footer>
 </body>
 </html>

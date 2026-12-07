@@ -22,7 +22,7 @@
   <link rel="manifest" href="site.webmanifest" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.18/lib/codemirror.css" />
-  <link rel="stylesheet" href="style.css?v=20260718-python-quiz-page" />
+  <link rel="stylesheet" href="style.css?v=20261207-content" />
   <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.18/lib/codemirror.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.18/mode/python/python.min.js" defer></script>
   <script src="python-editor.js?v=20260718-python-quiz-page" defer></script>
@@ -53,6 +53,7 @@
   </script>
 </head>
 <body class="tool-page python-learning-page">
+  <a class="skip-link" href="#main-content">本文へ移動</a>
   <header class="site-header compact">
     <nav class="site-nav" aria-label="主要ナビゲーション">
       <a href="./">ホーム</a>
@@ -62,6 +63,11 @@
       <a href="pdf-to-jpeg.html">PDFをJPEGに変換</a>
       <a href="code-editor.html">Webコードエディター</a>
       <a href="python-editor.html">Pythonエディター</a>
+    </nav>
+    <nav class="site-info-nav" aria-label="サイト情報">
+      <a href="guide.html">使い方ガイド</a>
+      <a href="about.html">このサイトについて</a>
+      <a href="contact.html">お問い合わせ</a>
       <a href="privacy.html">プライバシー</a>
     </nav>
 
@@ -72,7 +78,7 @@
     </div>
   </header>
 
-  <main class="python-learning-main">
+  <main id="main-content" class="python-learning-main">
     <section class="learning-hero" aria-labelledby="learning-start-heading">
       <div>
         <h2 id="learning-start-heading">学んだら、すぐ実行して確認</h2>
@@ -369,15 +375,12 @@ print("スタート")</template>
 for index, tool in enumerate(tools, start=1):
     print(f"{index}. {tool}")</template>
 
-    <section class="learning-next" aria-labelledby="learning-next-heading">
-      <h2 id="learning-next-heading">今後追加したい内容</h2>
-      <ul>
-        <li>各項目ごとの詳しい解説</li>
-        <li>応用サンプルコード</li>
-        <li>小テスト専用ページの問題追加</li>
-        <li>初心者向けの小さな課題集</li>
-      </ul>
-    </section>
+    <section class="learning-next" aria-labelledby="learning-next-heading"><h2 id="learning-next-heading">学んだ内容を次の練習につなげる</h2><p>出力を予想してからコードを動かし、数値や条件を1つ変えて結果を比べてみましょう。</p><ul><li><a href="python-quiz.html">小テストの選択問題とコード入力問題で確かめる</a></li><li><a href="python-editor.html">Pythonエディターで自分のコードを書く</a></li><li><a href="guide.html#python">実行・保存で困ったときのガイドを読む</a></li></ul></section>
   </main>
+  <footer class="site-footer">
+    <a class="footer-brand" href="./">便利サイト</a>
+    <nav aria-label="フッターナビゲーション"><a href="guide.html">使い方ガイド</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a><a href="privacy.html">プライバシー</a></nav>
+    <p>ブラウザで使う、日々の作業と学習のための無料ツール。</p>
+  </footer>
 </body>
 </html>

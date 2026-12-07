@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>使い方ガイド | 便利サイト</title>
+  <meta name="description" content="7つのツールの使い方と、保存・バックアップ・変換設定の選び方を、実際の画面に合わせて説明します。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://convenientfunction.com/guide.html">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:title" content="使い方ガイド | 便利サイト">
+  <meta property="og:description" content="7つのツールの使い方と、保存・バックアップ・変換設定の選び方を、実際の画面に合わせて説明します。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="便利サイト">
+  <meta property="og:url" content="https://convenientfunction.com/guide.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css?v=20261207-content">
+  <link rel="stylesheet" href="content.css?v=20261207-content">
+</head>
+<body class="content-page">
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+  <header class="site-header compact">
+    <nav class="site-nav" aria-label="主要ナビゲーション">
+      <a href="./">ホーム</a><a href="memo/">メモ帳</a><a href="handwriting/">手書きノート</a><a href="calendar.html">カレンダー</a><a href="pdf-to-jpeg.html">PDFをJPEGに変換</a><a href="code-editor.html">Webコードエディター</a><a href="python-editor.html">Pythonエディター</a>
+    </nav>
+    <nav class="site-info-nav" aria-label="サイト情報">
+      <a href="guide.html" aria-current="page">使い方ガイド</a>
+      <a href="about.html">このサイトについて</a>
+      <a href="contact.html">お問い合わせ</a>
+      <a href="privacy.html">プライバシー</a>
+    </nav>
+    <div class="site-heading"><p class="eyebrow">Tool guide</p><h1>使い方ガイド</h1><p>7つのツールの使い方と、保存・バックアップ・変換設定の選び方を、実際の画面に合わせて説明します。</p></div>
+  </header>
+  <main id="main-content" class="content-main editorial-main">
+
+    <p class="article-meta">便利サイト運営者 / 更新日 <time datetime="2026-12-07">2026年12月7日</time></p>
+    <nav class="text-section guide-contents" aria-label="このガイドの目次"><h2>目的に合わせて読む</h2><ol><li><a href="#choose">ツールの選び方</a></li><li><a href="#backup">メモの保存とバックアップ</a></li><li><a href="#handwriting">手書きノート</a></li><li><a href="#pdf">PDF変換の設定</a></li><li><a href="#web-code">Webコードを試す</a></li><li><a href="#python">Pythonを動かす</a></li><li><a href="#calendar">予定を管理する</a></li><li><a href="#troubleshooting">困ったとき</a></li></ol></nav>
+    <section class="text-section" id="choose"><h2>1. ツールの選び方</h2><p>文字で残すか、手で描くか、ファイルに書き出すかで使うツールを選びます。「保存」はツールによって意味が異なるため、作業を始めるときに保存先も確認してください。</p>
+      <div class="table-scroll" role="region" aria-label="ツールの選び方の表" tabindex="0"><table><caption>目的と保存方法の対応</caption><thead><tr><th scope="col">したいこと</th><th scope="col">使うツール</th><th scope="col">手元に残す方法</th></tr></thead><tbody>
+      <tr><td>文章・画像のあるメモを書く</td><td><a href="memo/">メモ帳</a></td><td>ブラウザ内保存、PDF、JSONバックアップ</td></tr><tr><td>図や文字をマウスで描く</td><td><a href="handwriting/">手書きノート</a></td><td>ブラウザ内保存、PNG、JSONバックアップ</td></tr><tr><td>予定を日付で整理する</td><td><a href="calendar.html">カレンダー</a></td><td>ブラウザ内保存、JSONバックアップ</td></tr><tr><td>PDFのページを画像にする</td><td><a href="pdf-to-jpeg.html">PDFをJPEGに変換</a></td><td>ページごとのJPEG画像</td></tr><tr><td>Webページの動作を確かめる</td><td><a href="code-editor.html">Webコードエディター</a></td><td>ブラウザ内保存、HTMLファイル</td></tr><tr><td>Pythonを書いて実行する</td><td><a href="python-editor.html">Pythonエディター</a></td><td>ブラウザ内保存、.pyファイル</td></tr><tr><td>Pythonの理解を確かめる</td><td><a href="python-quiz.html">Python小テスト</a></td><td>画面上で答えと実行結果を確認</td></tr>
+      </tbody></table></div>
+    </section>
+    <section class="text-section" id="backup"><h2>2. メモを消さないための保存とバックアップ</h2><p>自動保存はクラウドへの保存ではありません。別の端末や別のブラウザで同じURLを開いても、書いた内容が自動で移ることはありません。ブラウザのデータを削除する前や、端末を変える前に、ファイルに書き出します。</p>
+      <ol><li><a href="memo/">メモ帳</a>でタイトルと本文を書き、画面の保存状態を確認します。</li><li>「バックアップ保存」を押して、フォルダとメモをJSONファイルで保管します。</li><li>移動先のブラウザでメモ帳を開きます。既にメモがある場合は、移動先の内容も先にバックアップします。</li><li>「バックアップ読込」で保存したJSONファイルを選び、置き換えの確認を読んでから読み込みます。</li></ol>
+      <div class="guide-callout"><strong>PDFとJSONは用途が違います</strong><p>「PDF保存」は、今開いているメモを読むためのファイルにする操作です。印刷画面でPDFとして保存します。フォルダ構成も含めて編集を続けたい場合は、JSONバックアップを使います。</p></div>
+      <p>メモ帳とカレンダーのバックアップ読込は、現在の内容をバックアップの内容に置き換えます。メモ帳・手書きノート・カレンダーのJSONは別々の形式なので、書き出したツールで読み込んでください。</p>
+    </section>
+    <section class="text-section" id="handwriting"><h2>3. マウスで書く手書きノート</h2><ol><li><a href="handwriting/">手書きノート</a>を開き、ペンの色と線の太さを選びます。</li><li>紙の上でマウスを押したまま動かすと書けます。マーカーは半透明の線、消しゴムは書いた線を消す道具です。</li><li>「新しいページ」でページを増やし、上部のページ名を変えて整理します。用紙はドット・方眼・横罫線・無地から選べます。</li><li>「書き出す」から、このページのPNG画像、または全ページのバックアップを保存します。</li></ol>
+      <p>画像として人に渡すときはPNG、別の端末でも編集を続けるときは「ノートをバックアップ」を選びます。バックアップの読込はページの追加になります。元に戻す・やり直すの操作履歴は、ページを再読み込みすると引き継がれません。</p>
+      <p class="guide-tip">ショートカット：<kbd>P</kbd> ペン、<kbd>H</kbd> マーカー、<kbd>E</kbd> 消しゴム、<kbd>Ctrl / ⌘ + Z</kbd> 元に戻す。</p>
+    </section>
+    <section class="text-section" id="pdf"><h2>4. PDFをJPEGにする：画質と解像度の選び方</h2><p><a href="pdf-to-jpeg.html">PDFをJPEGに変換</a>でファイルを選択すると、各ページを1枚ずつJPEG画像にできます。対応するファイルは50MB以下、80ページまでです。元のPDFは上書きしません。</p>
+      <ol><li>「PDFファイルを選択」またはドラッグ＆ドロップで読み込みます。</li><li>初めは既定の「高画質」「標準」の組み合わせで変換します。</li><li>作成された画像を拡大して、文字や図の細い線が読めるか確認します。</li><li>各ページの「ダウンロード」、または「すべてダウンロード」でファイルを保管します。</li></ol>
+      <div class="table-scroll" role="region" aria-label="PDF変換の設定表" tabindex="0"><table><caption>結果を見て設定を調整する目安</caption><thead><tr><th scope="col">気になる点</th><th scope="col">試す設定</th><th scope="col">確認すること</th></tr></thead><tbody><tr><td>小さい文字を読みやすくしたい</td><td>解像度を「高解像度」にする</td><td>画像の縦横サイズと変換時間も増えます。</td></tr><tr><td>共有するファイルを軽くしたい</td><td>画質を「標準」または「軽量」にする</td><td>文字の輪郭や写真に変化がないか拡大して確認します。</td></tr><tr><td>端末が重くなる</td><td>解像度を「低め」にする</td><td>「中止」で止め、必要な設定でやり直せます。</td></tr></tbody></table></div>
+      <p>「画質」はJPEGの圧縮具合、「解像度」は画像の画素数に関わる設定です。どちらも最大にすれば使いやすくなるとは限りません。資料の文字の大きさと共有先に合わせて調整してください。</p>
+    </section>
+    <section class="text-section" id="web-code"><h2>5. HTML・CSS・JavaScriptを1つずつ試す</h2><p><a href="code-editor.html">Webコードエディター</a>のHTML欄は内容、CSS欄は見た目、JavaScript欄は動きを担当します。編集中のコードがある場合は、先に保存やHTMLファイルのダウンロードをしてから試してください。</p>
+      <h3>HTML欄：文章とボタンを置く</h3><pre><code>&lt;p id="message"&gt;ボタンを押してください&lt;/p&gt;
+&lt;button id="changeButton"&gt;文章を変える&lt;/button&gt;</code></pre>
+      <h3>CSS欄：余白と色を変える</h3><pre><code>body { padding: 24px; font-family: sans-serif; }
+button { padding: 12px; color: #0f766e; }</code></pre>
+      <h3>JavaScript欄：ボタンと処理をつなぐ</h3><pre><code>document.getElementById("changeButton").addEventListener("click", () =&gt; {
+  document.getElementById("message").textContent = "変更できました";
+});</code></pre>
+      <p>「実行」を押し、実行結果の「文章を変える」をクリックすると、文章が「変更できました」に変わります。動かなければ、HTMLとJavaScriptのIDが同じか、引用符や括弧が閉じているか、コンソールにエラーが出ていないかを確認します。</p>
+      <p>「保存」はこのブラウザ内への保存です。手元のファイルに残す場合はHTMLファイルのダウンロードを使います。入力したHTML・CSS・JavaScriptをまとめたファイルになります。</p>
+    </section>
+    <section class="text-section" id="python"><h2>6. Pythonを実行して、予想と出力を比べる</h2><p><a href="python-editor.html">Pythonエディター</a>はブラウザ内に実行環境を読み込みます。初回の実行は通信が必要で、読み込みに時間がかかることがあります。処理状況を確認し、コードを変えずに一度結果を待ちます。</p>
+      <pre><code>prices = [120, 180, 160]
+total = 0
+for price in prices:
+    total += price
+print(total)</code></pre><p>この例の出力は <code>460</code> です。次にリストの <code>160</code> を <code>200</code> に変更し、出力が <code>500</code> になるか確かめます。合計を更新する行の字下げが、<code>for</code> の内側にある点にも注目してください。</p>
+      <p>初めての場合は<a href="python-learning.html">Python学習の「基礎の順番」</a>で短い例を試し、<a href="python-quiz.html">小テスト</a>で答えの理由を考えると、実行する前に結果を予想する練習になります。保存したコードは同じブラウザで使い続けられます。.pyファイルでも保管しておくと、ブラウザのデータ削除に備えられます。</p>
+    </section>
+    <section class="text-section" id="calendar"><h2>7. カレンダーの予定とバックアップ</h2><p><a href="calendar.html">カレンダー</a>では日付を選び、予定名・時刻・分類・メモを入力して登録します。まず1件登録し、月を切り替えて元の月に戻ったときに予定が表示されるか確認すると、基本操作を把握できます。</p>
+      <p>端末内の予定を保管するには「バックアップ保存」を使います。「バックアップ読込」は現在の予定を置き換えるため、読み込む前に移動先の予定も保存してください。Googleカレンダー連携は任意の機能です。連携用の設定とGoogleによる認証が別途必要ですが、端末内だけで予定を使う場合は連携なしで始められます。</p>
+    </section>
+    <section class="text-section" id="troubleshooting"><h2>8. 困ったときに確認すること</h2><dl class="guide-faq"><dt>開き直すとデータが見つからない</dt><dd>書いたときと同じ端末・ブラウザ・サイトのURLか確認します。別のブラウザやプライベートブラウズで開くと、元の保存領域とは別になります。元の環境を開ける場合は、そこでバックアップを書き出して移してください。</dd><dt>保存できない・容量が足りない</dt><dd>必要なメモやページを先にバックアップしてください。画像を多く貼ると保存領域を使います。バックアップが取れる前に、ブラウザのデータを削除しないでください。</dd><dt>PythonやPDFが読み込み中のままになる</dt><dd>この2つの機能は外部ライブラリーを読み込むため、接続状況の影響を受けます。入力中のコードを手元に控えてから、接続を確認して開き直してください。</dd><dt>解決しない</dt><dd><a href="contact.html">お問い合わせ</a>に、対象ページ、端末・ブラウザ、再現手順、エラー表示をお知らせください。実際のメモや個人情報を含むPDFを送る必要はありません。</dd></dl></section>
+  </main>
+  <footer class="site-footer">
+    <a class="footer-brand" href="./">便利サイト</a>
+    <nav aria-label="フッターナビゲーション"><a href="guide.html">使い方ガイド</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a><a href="privacy.html">プライバシー</a></nav>
+    <p>ブラウザで使う、日々の作業と学習のための無料ツール。</p>
+  </footer>
+</body>
+</html>

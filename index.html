@@ -20,7 +20,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20261207-content" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7899975541091505"
      crossorigin="anonymous"></script>
 
@@ -102,8 +102,7 @@
   </script>
 </head>
 <body class="home-page">
-  <aside class="ad-slot ad-rail ad-rail-left" aria-label="広告"></aside>
-  <aside class="ad-slot ad-rail ad-rail-right" aria-label="広告"></aside>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
 
   <header class="site-header">
     <nav class="site-nav" aria-label="主要ナビゲーション">
@@ -114,10 +113,14 @@
       <a href="pdf-to-jpeg.html">PDFをJPEGに変換</a>
       <a href="code-editor.html">Webコードエディター</a>
       <a href="python-editor.html">Pythonエディター</a>
+    </nav>
+    <nav class="site-info-nav" aria-label="サイト情報">
+      <a href="guide.html">使い方ガイド</a>
+      <a href="about.html">このサイトについて</a>
+      <a href="contact.html">お問い合わせ</a>
       <a href="privacy.html">プライバシー</a>
     </nav>
 
-    <div class="ad-slot ad-top home-top-ad" aria-label="広告"></div>
 
     <div class="site-heading">
       <p class="eyebrow">Free browser tools</p>
@@ -126,7 +129,7 @@
     </div>
   </header>
 
-  <main class="home-main">
+  <main id="main-content" class="home-main">
     <section class="tool-list" aria-labelledby="tool-list-heading">
       <div class="section-heading">
         <h2 id="tool-list-heading">ツール</h2>
@@ -211,10 +214,15 @@
         </article>
       </div>
     </section>
+    <section class="home-guidance" aria-labelledby="start-guide-heading"><div><p class="eyebrow">Start with a small task</p><h2 id="start-guide-heading">どのツールから使うか迷ったら</h2><p>買い物リストや下書きはメモ帳、図や手書きのアイデアは手書きノートへ。資料を画像として渡したいときはPDF変換、コードの動きを確かめたいときはエディターを選びます。</p><p>「保存先はどこか」「別の端末にどう移すか」も、作業を始める前に確認しておくと安心です。</p><a class="button-link" href="guide.html">ツール別の使い方を見る</a></div><div class="home-checklist"><h3>初めて使うときの3ステップ</h3><ol><li>小さなメモや短いコードで、操作を試す。</li><li>保存状態や、出力されたファイルを確認する。</li><li>続けて使うデータはバックアップも保管する。</li></ol></div></section>
+    <section class="seo-faq" aria-labelledby="home-questions"><h2 id="home-questions">使い始める前によくある質問</h2><article><h3>会員登録やインストールは必要ですか？</h3><p>ツールの基本機能は、会員登録やアプリのインストールなしで利用できます。Googleカレンダー連携など、外部サービスを使う機能は別途設定や認証が必要です。</p></article><article><h3>自動保存した内容は別の端末でも見られますか？</h3><p>自動保存は、お使いのブラウザ内への保存です。端末やブラウザを変える場合は、<a href="guide.html#backup">バックアップの手順</a>に沿ってファイルを書き出してください。</p></article><article><h3>PDFやメモはどこで処理されますか？</h3><p>各ツールの実装は基本的にブラウザ内で処理します。ライブラリーの読み込み、Googleカレンダー連携、広告などに伴う外部通信については、<a href="privacy.html">プライバシーポリシー</a>で説明しています。</p></article></section>
+    <section class="site-introduction"><h2>このサイトについて</h2><p>日々の作業と学習に使う7つのツールを、同じサイトから開けるようにしています。運営者と提供方針は<a href="about.html">このサイトについて</a>、使い方や不具合のご連絡は<a href="contact.html">お問い合わせ</a>をご覧ください。</p></section>
   </main>
 
   <footer class="site-footer">
-    <a href="privacy.html">プライバシーポリシー</a>
+    <a class="footer-brand" href="./">便利サイト</a>
+    <nav aria-label="フッターナビゲーション"><a href="guide.html">使い方ガイド</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a><a href="privacy.html">プライバシー</a></nav>
+    <p>ブラウザで使う、日々の作業と学習のための無料ツール。</p>
   </footer>
 </body>
 </html>

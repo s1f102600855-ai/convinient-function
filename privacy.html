@@ -1,78 +1,52 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>プライバシーポリシー | 便利サイト</title>
-  <meta name="description" content="便利サイトのプライバシーポリシーです。メモ帳、カレンダー、PDF変換、Webコードエディター、Pythonエディター、広告配信、アクセス解析を導入する場合の情報の扱いについて説明します。" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://convenientfunction.com/privacy.html" />
-  <meta name="theme-color" content="#0f766e" />
-  <link rel="icon" href="favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <link rel="manifest" href="site.webmanifest" />
-  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="保存データ、外部サービスへの通信、広告のCookie、お問い合わせで受け取る情報の扱いを説明します。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://convenientfunction.com/privacy.html">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:title" content="プライバシーポリシー | 便利サイト">
+  <meta property="og:description" content="保存データ、外部サービスへの通信、広告のCookie、お問い合わせで受け取る情報の扱いを説明します。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="便利サイト">
+  <meta property="og:url" content="https://convenientfunction.com/privacy.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css?v=20261207-content">
+  <link rel="stylesheet" href="content.css?v=20261207-content">
 </head>
 <body class="content-page">
+  <a class="skip-link" href="#main-content">本文へ移動</a>
   <header class="site-header compact">
     <nav class="site-nav" aria-label="主要ナビゲーション">
-      <a href="./">ホーム</a>
-      <a href="memo/">メモ帳</a>
-      <a href="handwriting/">手書きノート</a>
-      <a href="calendar.html">カレンダー</a>
-      <a href="pdf-to-jpeg.html">PDFをJPEGに変換</a>
-      <a href="code-editor.html">Webコードエディター</a>
-      <a href="python-editor.html">Pythonエディター</a>
+      <a href="./">ホーム</a><a href="memo/">メモ帳</a><a href="handwriting/">手書きノート</a><a href="calendar.html">カレンダー</a><a href="pdf-to-jpeg.html">PDFをJPEGに変換</a><a href="code-editor.html">Webコードエディター</a><a href="python-editor.html">Pythonエディター</a>
+    </nav>
+    <nav class="site-info-nav" aria-label="サイト情報">
+      <a href="guide.html">使い方ガイド</a>
+      <a href="about.html">このサイトについて</a>
+      <a href="contact.html">お問い合わせ</a>
       <a href="privacy.html" aria-current="page">プライバシー</a>
     </nav>
-
-    <div class="site-heading">
-      <p class="eyebrow">Privacy</p>
-      <h1>プライバシーポリシー</h1>
-      <p>便利サイトで扱う情報についてまとめています。</p>
-    </div>
+    <div class="site-heading"><p class="eyebrow">Privacy</p><h1>プライバシーポリシー</h1><p>保存データ、外部サービスへの通信、広告のCookie、お問い合わせで受け取る情報の扱いを説明します。</p></div>
   </header>
+  <main id="main-content" class="content-main editorial-main">
 
-  <main class="content-main">
-    <section class="text-section policy-meta">
-      <h2>制定日・更新日</h2>
-      <p>制定日: 2026年7月2日 / 最終更新日: 2026年10月16日</p>
-    </section>
-
-    <section class="text-section">
-      <h2>保存される情報</h2>
-      <p>メモ帳に入力した内容は、お使いのブラウザのローカルストレージに保存されます。サイト運営者のサーバーへメモ本文を送信する仕組みはありません。</p>
-      <p>手書きノートの内容は、お使いのブラウザのIndexedDBに保存されます。IndexedDBが使えない場合や終了直前の保存にはローカルストレージを使用します。手書きの内容をサイト運営者のサーバーへ送信する仕組みはありません。ブラウザの保存データを削除するとノートも消えるため、大切なノートはバックアップ機能で保存してください。</p>
-      <p>カレンダーに登録した予定も、お使いのブラウザのローカルストレージに保存されます。サイト運営者のサーバーへ予定内容を送信する仕組みはありません。</p>
-      <p>Googleカレンダー連携を利用する場合、利用者がGoogleに許可した範囲で、予定の作成、更新、取得、削除に必要な情報がGoogle Calendar APIへ送信されます。アクセストークンはブラウザのメモリ上で扱い、サイト運営者のサーバーへ送信する仕組みはありません。</p>
-      <p>ブラウザデータの削除、シークレットモードの終了、端末の故障などにより、保存したメモが消える場合があります。サイト運営者はブラウザ内に保存されたメモを復元できません。</p>
-      <p>パスワード、クレジットカード情報、マイナンバー、APIキーなどの機密情報は、メモ帳、カレンダー、各エディターに保存しないでください。</p>
-      <p>PDFをJPEGに変換するツールでは、選択したPDFをブラウザ内で処理します。PDFファイルをサイト運営者のサーバーへアップロードする仕組みはありません。</p>
-      <p>Pythonエディターに入力したコードは、お使いのブラウザのローカルストレージに保存されます。Python実行環境としてPyodideをCDNから読み込みますが、入力したコードをサイト運営者のサーバーへ送信する仕組みはありません。</p>
-    </section>
-
-    <section class="text-section">
-      <h2>広告について</h2>
-      <p>当サイトではGoogle AdSenseなどの広告配信サービスを利用します。広告配信事業者は、Cookieなどを使用して利用者に適した広告を表示することがあります。</p>
-      <p>メモ帳ページ、手書きノートページ、カレンダーページ、Pythonエディターページでは、ブラウザ内に保存される内容を保護するため、広告スクリプトを読み込まない構成にしています。</p>
-      <p>Googleによる広告でのCookie利用については、<a href="https://policies.google.com/technologies/ads">Googleの広告に関する説明</a>をご確認ください。</p>
-    </section>
-
-    <section class="text-section">
-      <h2>アクセス解析について</h2>
-      <p>アクセス解析を導入する場合は、ページ閲覧数や利用環境など、サイト改善に必要な範囲の情報を収集することがあります。個人を直接特定する目的では使用しません。</p>
-    </section>
-
-    <section class="text-section">
-      <h2>お問い合わせ</h2>
-      <p>お問い合わせ先は今後設置予定です。内容確認が必要な場合は、サイト管理者へ直接ご連絡ください。</p>
-      <p>このポリシーは、サイトの機能追加や広告導入にあわせて更新することがあります。</p>
-    </section>
+    <p class="article-meta">制定日：2026年7月2日 / 最終更新日：<time datetime="2026-12-07">2026年12月7日</time></p>
+    <section class="text-section"><h2>運営者と適用範囲</h2><p>このポリシーは、便利サイト（convenientfunction.com）のツールと案内ページに適用します。運営者は<a href="about.html">このサイトについて</a>に記載し、ご意見・ご質問は<a href="contact.html">お問い合わせ窓口</a>で受け付けます。</p></section>
+    <section class="text-section" id="local-data"><h2>ブラウザ内に保存する内容</h2><p>メモ帳の本文・画像・フォルダ、カレンダーの予定、WebコードエディターとPythonエディターのコードは、ブラウザのローカルストレージに保存します。手書きノートは主にIndexedDBを使用し、代替の保存や終了直前の復旧用にローカルストレージを使用する場合があります。</p><p>各ツールの実装には、これらの入力内容を運営者の管理するサーバーへ送信・保管する機能はありません。PDF変換も選択したファイルをブラウザ内で処理します。ただし、広告や外部サービスに伴う通信は、以下の説明をご確認ください。</p><p>自動保存された内容は端末・ブラウザ・サイトの保存領域ごとに管理され、別の端末には自動で共有されません。ブラウザのデータ削除、プライベートブラウズの終了、容量不足、端末故障で失われる場合があります。運営者には復元できないため、<a href="guide.html#backup">バックアップ機能</a>で手元にも保存してください。</p></section>
+    <section class="text-section"><h2>外部サービスへの通信</h2><ul><li>Pythonの実行環境、PDF変換ライブラリー、コード入力補助のライブラリーをjsDelivrのCDNから読み込むページがあります。ファイルの取得に伴い、配信元にはIPアドレス等の通信情報が伝わります。</li><li>Googleカレンダー連携を選んだ場合は、利用者が認証・許可した範囲で、予定の取得・作成・更新・削除に必要な情報をGoogle Calendar APIへ送信します。アクセストークンはブラウザのメモリで扱います。</li><li>公開先のGitHub Pagesでは、配信・セキュリティ対策のための通信情報がGitHub側で処理されます。詳しくは<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHubのプライバシーに関する説明</a>をご確認ください。</li></ul></section>
+    <section class="text-section" id="advertising"><h2>Google AdSenseによる広告とCookie</h2><p>一部のページではGoogle AdSenseを利用します。Googleなどの第三者配信事業者は、Cookie、ウェブビーコン、IPアドレス等の識別情報を利用して、広告の配信や効果測定、不正利用の防止を行う場合があります。第三者が利用者のブラウザにCookieを保存したり、読み取ったりすることがあります。</p><p>Googleおよびそのパートナーは、このサイトやほかのサイトへのアクセス情報に基づき、利用者の関心に応じた広告を表示する場合があります。パーソナライズド広告の設定は<a href="https://www.google.com/settings/ads">Googleの広告設定</a>で管理できます。他の事業者による設定については<a href="https://optout.aboutads.info/">Digital Advertising Allianceのオプトアウトページ</a>もご確認ください。</p><p>Googleによる情報の利用については、<a href="https://policies.google.com/technologies/partner-sites">Googleのサービスを使用するサイトやアプリから収集した情報をGoogleが使用する方法</a>と<a href="https://policies.google.com/technologies/ads">広告に関するポリシー</a>をご確認ください。</p><p>メモ帳、手書きノート、カレンダー、Pythonエディターでは、当サイトの広告コードを読み込まない構成です。広告配信の有無は各ページの実装に従います。</p></section>
+    <section class="text-section" id="contact-data"><h2>お問い合わせで受け取る情報</h2><p>お問い合わせフォームはGoogleフォームを利用します。入力された名前、返信先メールアドレス、お問い合わせ内容はGoogleのサービス上に記録され、運営者がお問い合わせへの対応、返信、不具合の確認に利用します。名前は任意の入力項目です。返信を希望する場合は返信先を入力してください。</p><p>フォームを表示・利用するときにはGoogleとの通信が発生します。Googleの情報の扱いは<a href="https://policies.google.com/privacy">Googleプライバシーポリシー</a>をご確認ください。お問い合わせの回答内容を、当サイトの記事や他の利用者向けの回答一覧として公開することはありません。</p><p>取得した情報はお問い合わせへの対応のために利用します。ご自身のお問い合わせ情報の確認・削除を希望する場合は、同じ窓口からご連絡ください。</p></section>
+    <section class="text-section"><h2>アクセス解析とポリシーの変更</h2><p>現時点でGoogle Analyticsなどの専用のアクセス解析タグは設置していません。広告配信やホスティングに伴う情報の取り扱いは、上記の各サービスの説明に従います。</p><p>機能や利用サービスの変更に合わせて、このポリシーを更新する場合があります。変更内容はこのページに掲載し、更新日を記載します。</p></section>
   </main>
-
   <footer class="site-footer">
-    <a href="./">ホームへ戻る</a>
+    <a class="footer-brand" href="./">便利サイト</a>
+    <nav aria-label="フッターナビゲーション"><a href="guide.html">使い方ガイド</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a><a href="privacy.html">プライバシー</a></nav>
+    <p>ブラウザで使う、日々の作業と学習のための無料ツール。</p>
   </footer>
 </body>
 </html>

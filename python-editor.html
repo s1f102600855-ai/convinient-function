@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.18/lib/codemirror.css" />
-  <link rel="stylesheet" href="style.css?v=20260718-python-quiz-page" />
+  <link rel="stylesheet" href="style.css?v=20261207-content" />
   <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.18/lib/codemirror.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.18/mode/python/python.min.js" defer></script>
   <script src="python-editor.js?v=20260717-editor-sync" defer></script>
@@ -87,6 +87,7 @@
   </script>
 </head>
 <body class="tool-page python-editor-page">
+  <a class="skip-link" href="#main-content">本文へ移動</a>
   <header class="site-header compact">
     <nav class="site-nav" aria-label="主要ナビゲーション">
       <a href="./">ホーム</a>
@@ -96,6 +97,11 @@
       <a href="pdf-to-jpeg.html">PDFをJPEGに変換</a>
       <a href="code-editor.html">Webコードエディター</a>
       <a href="python-editor.html" aria-current="page">Pythonエディター</a>
+    </nav>
+    <nav class="site-info-nav" aria-label="サイト情報">
+      <a href="guide.html">使い方ガイド</a>
+      <a href="about.html">このサイトについて</a>
+      <a href="contact.html">お問い合わせ</a>
       <a href="privacy.html">プライバシー</a>
     </nav>
 
@@ -106,7 +112,7 @@
     </div>
   </header>
 
-  <main class="python-editor-main">
+  <main id="main-content" class="python-editor-main">
     <section class="memo-safety-note" aria-label="Pythonエディターの保存について">
       <strong>実行について</strong>
       <p>Pythonはブラウザ内の別スレッドで実行されます。初回読み込みには時間がかかります。コードはこのブラウザ内に保存されますが、秘密情報やパスワードは入力しないでください。</p>
@@ -162,6 +168,7 @@
         <a class="button-link" href="python-quiz.html">小テストへ</a>
       </div>
     </section>
+    <aside class="tool-guide-link" aria-label="使い方の補足"><strong>操作や保存方法を確認する</strong><p>短い計算例で実行を試し、コードの保存方法を確認できます。</p><a href="guide.html#python">このツールの使い方ガイドへ →</a></aside>
   </main>
 
   <section class="seo-content" aria-labelledby="python-guide-heading">
@@ -201,5 +208,10 @@
       </article>
     </div>
   </section>
+  <footer class="site-footer">
+    <a class="footer-brand" href="./">便利サイト</a>
+    <nav aria-label="フッターナビゲーション"><a href="guide.html">使い方ガイド</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a><a href="privacy.html">プライバシー</a></nav>
+    <p>ブラウザで使う、日々の作業と学習のための無料ツール。</p>
+  </footer>
 </body>
 </html>

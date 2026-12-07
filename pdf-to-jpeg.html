@@ -21,7 +21,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20261207-content" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7899975541091505"
      crossorigin="anonymous"></script>
 
@@ -82,8 +82,7 @@
   </script>
 </head>
 <body class="tool-page">
-  <aside class="ad-slot ad-rail ad-rail-left" aria-label="広告"></aside>
-  <aside class="ad-slot ad-rail ad-rail-right" aria-label="広告"></aside>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
 
   <header class="site-header compact">
     <nav class="site-nav" aria-label="主要ナビゲーション">
@@ -94,6 +93,11 @@
       <a href="pdf-to-jpeg.html" aria-current="page">PDFをJPEGに変換</a>
       <a href="code-editor.html">Webコードエディター</a>
       <a href="python-editor.html">Pythonエディター</a>
+    </nav>
+    <nav class="site-info-nav" aria-label="サイト情報">
+      <a href="guide.html">使い方ガイド</a>
+      <a href="about.html">このサイトについて</a>
+      <a href="contact.html">お問い合わせ</a>
       <a href="privacy.html">プライバシー</a>
     </nav>
 
@@ -104,7 +108,7 @@
     </div>
   </header>
 
-  <main class="converter-main">
+  <main id="main-content" class="converter-main">
     <section class="panel converter-panel" aria-labelledby="converter-heading">
       <h2 id="converter-heading">変換するPDF</h2>
       <label class="drop-area" id="dropArea" for="pdfInput">
@@ -148,6 +152,7 @@
     <p class="status" id="status" role="status" aria-live="polite">PDFファイルを選択してください。</p>
     <button class="download-all" id="downloadAllButton" type="button" disabled>すべてダウンロード</button>
     <section class="results" id="results" aria-label="変換結果"></section>
+    <aside class="tool-guide-link" aria-label="使い方の補足"><strong>操作や保存方法を確認する</strong><p>画質と解像度の違いを知り、資料に合わせた変換設定を選べます。</p><a href="guide.html#pdf">このツールの使い方ガイドへ →</a></aside>
   </main>
 
   <section class="seo-content" aria-labelledby="pdf-guide-heading">
@@ -420,5 +425,10 @@
     });
     downloadAllButton.addEventListener("click", downloadAll);
   </script>
+  <footer class="site-footer">
+    <a class="footer-brand" href="./">便利サイト</a>
+    <nav aria-label="フッターナビゲーション"><a href="guide.html">使い方ガイド</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a><a href="privacy.html">プライバシー</a></nav>
+    <p>ブラウザで使う、日々の作業と学習のための無料ツール。</p>
+  </footer>
 </body>
 </html>
