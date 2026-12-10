@@ -15,11 +15,13 @@
   <meta property="og:site_name" content="便利サイト">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=20261207-content">
-  <script src="./app.js" defer></script>
+  <link rel="stylesheet" href="./style.css?v=20261210-mobile">
+  <script src="./app.js?v=20261210-mobile" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebApplication","name":"手書きノート","url":"https://convenientfunction.com/handwriting/","applicationCategory":"ProductivityApplication","operatingSystem":"Any","inLanguage":"ja","description":"マウスで文字や図を書き、ブラウザー内に自動保存できる無料ノート。","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
   </script>
+  <link rel="stylesheet" href="../navigation.css?v=20261210-mobile">
+  <script src="../navigation.js?v=20261210-mobile" defer></script>
 </head>
 <body>
   <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -41,20 +43,27 @@
     <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
     <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/></symbol>
+    <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M8 7l4-4 4 4M8 17l4 4 4-4M7 8l-4 4 4 4M17 8l4 4-4 4"/></symbol>
   </defs></svg>
 
   <aside class="sidebar" id="sidebar" aria-label="ノートのページ">
+    <button class="sidebar-close icon-button" id="close-sidebar" aria-label="ページ一覧を閉じる"><svg class="icon"><use href="#i-close"/></svg></button>
     <a class="brand" href="../" aria-label="便利サイト ホーム"><span class="brand-mark"><svg class="icon"><use href="#i-pen"/></svg></span><span>手書き<span class="brand-light">ノート</span><small>便利サイト / HANDWRITING</small></span></a>
     <div class="notebook-label"><svg class="icon"><use href="#i-book"/></svg><span>マイノート</span><span class="count" id="page-count">1</span></div>
     <button class="add-page" id="add-page"><svg class="icon"><use href="#i-plus"/></svg>新しいページ</button>
     <div class="page-list" id="page-list"></div>
     <div class="sidebar-bottom"><div class="privacy-note"><span class="tiny-dot"></span>あなたのブラウザーに自動保存</div><p>アイデアも、落書きも。<br>ここは、自由に書ける場所。</p><button class="help-button" id="help"><svg class="icon"><use href="#i-help"/></svg>使い方とショートカット</button><nav class="notebook-site-links" aria-label="サイト情報"><a href="../guide.html#handwriting">使い方ガイド</a><a href="../about.html">このサイトについて</a><a href="../contact.html">お問い合わせ</a><a href="../privacy.html">プライバシー</a></nav><a class="back-to-site" href="../">← 便利サイトへ戻る</a></div>
   </aside>
-  <button class="sidebar-shade" id="sidebar-shade" aria-label="ページ一覧を閉じる" hidden></button>
+  <button class="sidebar-shade" id="sidebar-shade" aria-label="ページ一覧を閉じる" tabindex="-1" hidden></button>
 
   <main class="app-main">
+  <nav class="site-access-nav site-access-nav--notebook" aria-label="ページの移動">
+    <a class="site-home-link" href="../" aria-label="便利サイトのホームへ">← ホーム</a>
+    <span class="site-access-current">手書きノート</span>
+    <details class="site-tool-switcher"><summary>ツール一覧</summary><div class="site-tool-panel"><p class="site-tool-heading">ツールを開く</p><div class="site-tool-links"><a href="../">ホーム</a><a href="../memo/">メモ帳</a><a href="../handwriting/" aria-current="page">手書きノート</a><a href="../calendar.html">カレンダー</a><a href="../pdf-to-jpeg.html">PDFをJPEGに変換</a><a href="../code-editor.html">Webコードエディター</a><a href="../python-editor.html">Pythonエディター</a><a href="../python-learning.html">Python学習</a><a href="../python-quiz.html">Python小テスト</a></div><p class="site-tool-heading">使い方・サイト情報</p><div class="site-tool-links"><a href="../guide.html">使い方ガイド</a><a href="../about.html">このサイトについて</a><a href="../contact.html">お問い合わせ</a><a href="../privacy.html">プライバシー</a></div></div></details>
+  </nav>
     <header class="topbar">
-      <div class="page-heading"><button class="icon-button mobile-menu" id="mobile-menu" aria-label="ページ一覧を開く"><svg class="icon"><use href="#i-menu"/></svg></button><a class="breadcrumb" href="../">便利サイト</a><span class="breadcrumb-slash">/</span><input id="page-title" class="page-title" aria-label="ページの名前" maxlength="60" value="はじめのページ"></div>
+      <div class="page-heading"><button class="icon-button mobile-menu" id="mobile-menu" aria-label="ページ一覧を開く" aria-expanded="false" aria-controls="sidebar"><svg class="icon"><use href="#i-menu"/></svg><span>ページ</span></button><a class="breadcrumb" href="../">便利サイト</a><span class="breadcrumb-slash">/</span><input id="page-title" class="page-title" aria-label="ページの名前" maxlength="60" value="はじめのページ"></div>
       <div class="header-actions"><span class="save-state" id="save-state" role="status"><svg class="icon"><use href="#i-check"/></svg><span>保存しました</span></span><div class="popover-anchor"><button class="export-button" id="export-toggle" aria-expanded="false" aria-controls="export-menu"><svg class="icon"><use href="#i-download"/></svg><span>書き出す</span><svg class="icon small"><use href="#i-chevron"/></svg></button><div class="popover export-menu" id="export-menu" hidden><button id="export-png"><svg class="icon"><use href="#i-download"/></svg><span>このページをPNGで保存<small>紙の背景を含む画像</small></span></button><button id="export-json"><svg class="icon"><use href="#i-book"/></svg><span>ノートをバックアップ<small>すべてのページを保存</small></span></button><button id="import-json"><svg class="icon"><use href="#i-upload"/></svg><span>バックアップを読み込む<small>ノートにページを追加</small></span></button></div></div></div>
     </header>
 
@@ -71,14 +80,14 @@
 
       <div class="paper-controls"><div class="paper-options"><svg class="icon"><use href="#i-grid"/></svg><label for="paper-type">用紙</label><select id="paper-type" aria-label="用紙の種類"><option value="dot">ドット</option><option value="grid">方眼</option><option value="ruled">横罫線</option><option value="plain">無地</option></select></div><div class="right-controls"><button class="clear-button" id="clear-page" aria-label="ページをクリア"><svg class="icon"><use href="#i-trash"/></svg><span>ページをクリア</span></button><span class="control-divider"></span><button class="zoom-button" id="zoom-out" aria-label="縮小">−</button><select id="zoom" aria-label="表示倍率"><option value="fit">自動</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.25">125%</option><option value="1.5">150%</option></select><button class="zoom-button" id="zoom-in" aria-label="拡大">＋</button></div></div>
 
-      <div class="workspace" id="workspace"><div class="paper-wrap" id="paper-wrap"><div class="paper paper-dot" id="paper"><div class="paper-top"><span id="paper-date"></span><span>TEGAKI NOTE</span></div><canvas id="ink-canvas" width="1920" height="2400" aria-label="手書きノートの内容"></canvas><canvas id="draw-canvas" width="1920" height="2400" tabindex="0" aria-label="マウスを押したまま動かすと書けます。Pでペン、Hでマーカー、Eで消しゴム。"></canvas><div class="empty-hint" id="empty-hint"><div class="hint-drawing"><svg viewBox="0 0 180 90" aria-hidden="true"><path d="M13 61c16-41 19-45 23-26s7 41 17 20 15-39 18-22-6 41 9 28 15-41 18-27-5 30 12 19 16-28 18-13-2 24 16 10 17-13 22-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m151 24 13 3-3-13M166 27l-6-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><p>ここから、自由に。</p><span>マウスを押したまま動かしてみましょう</span><small>文字も、図も、なんでも。</small></div><span class="paper-page-number" id="paper-number">01</span></div></div></div>
-      <footer class="editor-footer"><span><span class="live-dot"></span><span id="active-tool-label">ペン</span><span class="footer-separator">·</span><span>マウスで自由に書けます</span></span><span id="page-position">PAGE 01 / 01</span></footer>
+      <div class="workspace" id="workspace"><div class="paper-wrap" id="paper-wrap"><div class="paper paper-dot" id="paper"><div class="paper-top"><span id="paper-date"></span><span>TEGAKI NOTE</span></div><canvas id="ink-canvas" width="1920" height="2400" aria-label="手書きノートの内容"></canvas><canvas id="draw-canvas" width="1920" height="2400" tabindex="0" aria-label="マウスを押したまま動かすと書けます。Pでペン、Hでマーカー、Eで消しゴム、Vで用紙を移動。"></canvas><div class="empty-hint" id="empty-hint"><div class="hint-drawing"><svg viewBox="0 0 180 90" aria-hidden="true"><path d="M13 61c16-41 19-45 23-26s7 41 17 20 15-39 18-22-6 41 9 28 15-41 18-27-5 30 12 19 16-28 18-13-2 24 16 10 17-13 22-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m151 24 13 3-3-13M166 27l-6-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><p>ここから、自由に。</p><span>マウスを押したまま動かしてみましょう</span><small>文字も、図も、なんでも。</small></div><span class="paper-page-number" id="paper-number">01</span></div></div></div>
+      <footer class="editor-footer"><span class="drawing-status"><span class="live-dot"></span><span id="active-tool-label">ペン</span><span class="drawing-tip"><span class="footer-separator">·</span> マウスで自由に書けます</span></span><button class="pan-toggle" id="pan-toggle" aria-pressed="false" aria-label="用紙を移動 (V)" title="用紙をドラッグして移動 (V)"><svg class="icon"><use href="#i-move"/></svg><span>用紙を移動</span></button><span id="page-position">PAGE 01 / 01</span></footer>
     </section>
   </main>
 
   <div class="toast" id="toast" role="status" hidden></div>
   <input id="import-file" type="file" accept="application/json,.json" hidden>
   <dialog id="confirm-dialog"><form method="dialog"><div class="dialog-icon"><svg class="icon"><use href="#i-trash"/></svg></div><h2 id="confirm-title"></h2><p id="confirm-description"></p><div class="dialog-actions"><button value="cancel" class="secondary-button">キャンセル</button><button value="confirm" class="danger-button" id="confirm-action">消去する</button></div></form></dialog>
-  <dialog id="help-dialog"><button class="dialog-close icon-button" id="close-help" aria-label="閉じる"><svg class="icon"><use href="#i-close"/></svg></button><span class="eyebrow">MAKE YOURSELF AT HOME</span><h2>気軽に、書いてみましょう。</h2><p>紙の上でマウスを押したまま動かすと書けます。<br>タッチ操作やペンタブレットにも対応しています。</p><div class="shortcut-list"><span>ペン</span><kbd>P</kbd><span>マーカー</span><kbd>H</kbd><span>消しゴム</span><kbd>E</kbd><span>元に戻す</span><kbd>Ctrl / ⌘ + Z</kbd><span>やり直す</span><kbd>Ctrl / ⌘ + Shift + Z</kbd></div><div class="storage-explanation">ノートは、この端末・ブラウザー内に自動保存されます。別の端末への移動や、大切なノートの保管には「書き出す → ノートをバックアップ」をお使いください。ブラウザーのデータを削除するとノートも消去されます。</div></dialog>
+  <dialog id="help-dialog"><button class="dialog-close icon-button" id="close-help" aria-label="閉じる"><svg class="icon"><use href="#i-close"/></svg></button><span class="eyebrow">MAKE YOURSELF AT HOME</span><h2>気軽に、書いてみましょう。</h2><p>紙の上でマウスを押したまま動かすと書けます。<br>タッチ操作やペンタブレットにも対応しています。</p><p>拡大した用紙は、下部の「用紙を移動」を押してドラッグすると動かせます。上部の「ホーム」「ツール一覧」から、ほかのツールへ移動できます。スマホでは「ページ」からページ一覧を開きます。</p><div class="shortcut-list"><span>ペン</span><kbd>P</kbd><span>マーカー</span><kbd>H</kbd><span>消しゴム</span><kbd>E</kbd><span>用紙の移動・描画を切り替え</span><kbd>V</kbd><span>元に戻す</span><kbd>Ctrl / ⌘ + Z</kbd><span>やり直す</span><kbd>Ctrl / ⌘ + Shift + Z</kbd></div><div class="storage-explanation">ノートは、この端末・ブラウザー内に自動保存されます。別の端末への移動や、大切なノートの保管には「書き出す → ノートをバックアップ」をお使いください。ブラウザーのデータを削除するとノートも消去されます。</div></dialog>
 </body>
 </html>

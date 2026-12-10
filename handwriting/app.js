@@ -13,6 +13,8 @@
   const firstPage = newPage('はじめのページ');
   let state = {format: 'tegaki-note', version: 1, pages: [firstPage], active: firstPage.id, updatedAt: Date.now()};
   let db = null, tool = 'pen', color = '#303e38', currentStroke = null, pointerId = null;
+  let panMode = false, panGesture = null;
+  const sidebarMedia = matchMedia('(max-width: 800px), (max-width: 1024px) and (max-height: 500px)');
   let widths = {pen: 3, marker: 24, eraser: 26}, scale = 1, toastTimer, saveTimer;
   let dirty = false, saveQueue = Promise.resolve(), savedTime = 0, saving = false;
   const histories = new Map();
@@ -225,7 +227,7 @@
     state.active = id;
     changed(); renderPage();
     $('#workspace').scrollTop = 0;
-    closeSidebar();
+    closeSidebar(true);
   }
   function updateHistoryButtons() {
     $('#undo').disabled = history().undo.length === 0;
@@ -254,14 +256,27 @@
     return [Math.round((e.clientX - rect.left) * W / rect.width * 100) / 100, Math.round((e.clientY - rect.top) * H / rect.height * 100) / 100];
   }
   function startStroke(e) {
-    if (e.button !== 0 || currentStroke) return;
+    if (e.button !== 0 || currentStroke || panGesture) return;
     e.preventDefault(); closePopovers();
+    if (panMode) {
+      const workspace = $('#workspace');
+      panGesture = {id: e.pointerId, x: e.clientX, y: e.clientY, left: workspace.scrollLeft, top: workspace.scrollTop};
+      canvas.setPointerCapture(e.pointerId);
+      canvas.style.cursor = 'grabbing';
+      return;
+    }
     pointerId = e.pointerId; canvas.setPointerCapture(pointerId);
     currentStroke = {tool, color, width: widths[tool], points: [pointFromEvent(e)]};
     $('#empty-hint').hidden = true;
     if (tool === 'eraser') drawStroke(inkCtx, currentStroke); else drawStroke(liveCtx, currentStroke);
   }
   function moveStroke(e) {
+    if (panGesture && e.pointerId === panGesture.id) {
+      e.preventDefault();
+      $('#workspace').scrollLeft = panGesture.left + panGesture.x - e.clientX;
+      $('#workspace').scrollTop = panGesture.top + panGesture.y - e.clientY;
+      return;
+    }
     if (!currentStroke || e.pointerId !== pointerId) return;
     e.preventDefault();
     const events = e.getCoalescedEvents?.() || [e];
@@ -277,6 +292,15 @@
     }
   }
   function finishStroke(e) {
+    if (panGesture) {
+      if (e && e.pointerId !== panGesture.id) return;
+      if (e?.type === 'pointerup') moveStroke(e);
+      const capturedId = panGesture.id;
+      panGesture = null;
+      if (canvas.hasPointerCapture(capturedId)) canvas.releasePointerCapture(capturedId);
+      canvas.style.cursor = panMode ? 'grab' : tool === 'eraser' ? 'cell' : 'crosshair';
+      return;
+    }
     if (!currentStroke || (e && e.pointerId !== pointerId)) return;
     if (e?.type === 'pointerup') moveStroke(e);
     const stroke = currentStroke, capturedId = pointerId;
@@ -287,15 +311,25 @@
     else { drawStroke(inkCtx, stroke); resetCanvas(liveCtx); updateHistoryButtons(); }
     updateThumbnail(); changed(true);
   }
+  function updateToolUI() {
+    $$('.tool-button').forEach(el => { const active = !panMode && el.dataset.tool === tool; el.classList.toggle('active', active); el.setAttribute('aria-pressed', String(active)); });
+    $('#active-tool-label').textContent = panMode ? '用紙を移動中' : {pen: 'ペン', marker: 'マーカー', eraser: '消しゴム'}[tool];
+    $('#pan-toggle').setAttribute('aria-pressed', String(panMode));
+    $('#pan-toggle').setAttribute('aria-label', panMode ? '描画に戻る (V)' : '用紙を移動 (V)');
+    $('#pan-toggle span').textContent = panMode ? '描画に戻る' : '用紙を移動';
+    $('#width-toggle').disabled = panMode;
+    canvas.style.cursor = panMode ? 'grab' : tool === 'eraser' ? 'cell' : 'crosshair';
+  }
+  function setPanMode(next) {
+    finishStroke(); closePopovers(); panMode = next; updateToolUI();
+  }
   function setTool(next) {
-    finishStroke(); tool = next;
-    $$('.tool-button').forEach(el => { const active = el.dataset.tool === tool; el.classList.toggle('active', active); el.setAttribute('aria-pressed', String(active)); });
-    $('#active-tool-label').textContent = {pen: 'ペン', marker: 'マーカー', eraser: '消しゴム'}[tool];
+    finishStroke(); panMode = false; tool = next;
     $('#pen-width').max = tool === 'eraser' ? 80 : tool === 'marker' ? 50 : 30;
-    canvas.style.cursor = tool === 'eraser' ? 'cell' : 'crosshair';
-    updateWidth();
+    updateToolUI(); updateWidth();
   }
   function setColor(value) {
+    if (panMode) setPanMode(false);
     color = value;
     $$('.color-swatch').forEach(el => { const active = el.dataset.color === color; el.classList.toggle('selected', active); el.setAttribute('aria-pressed', String(active)); });
     $('.custom-color').classList.toggle('selected', !$$('.color-swatch').some(el => el.dataset.color === color));
@@ -309,10 +343,11 @@
   }
   function resizePaper() {
     const available = $('#workspace').clientWidth;
-    scale = $('#zoom').value === 'fit' ? Math.max(.15, Math.min(1, (available - (available < 600 ? 32 : 80)) / W)) : Number($('#zoom').value);
+    const fitScale = Math.max(.15, Math.min(1, (available - (available < 600 ? 32 : 80)) / W));
+    scale = $('#zoom').value === 'fit' ? fitScale : Number($('#zoom').value);
     $('#paper').style.transform = `scale(${scale})`;
     $('#paper-wrap').style.width = `${W * scale}px`; $('#paper-wrap').style.height = `${H * scale}px`;
-    $('#zoom').options[0].textContent = `自動 ${Math.round(scale * 100)}%`;
+    $('#zoom').options[0].textContent = `自動 ${Math.round(fitScale * 100)}%`;
   }
   function stepZoom(direction) {
     const steps = [.5, .75, 1, 1.25, 1.5];
@@ -330,7 +365,24 @@
     closePopovers(); menu.hidden = !willOpen;
     $(`#${name}-toggle`).setAttribute('aria-expanded', String(willOpen));
   }
-  function closeSidebar() { $('#sidebar').classList.remove('open'); $('#sidebar-shade').hidden = true; }
+  function syncSidebar() {
+    const open = sidebarMedia.matches && $('#sidebar').classList.contains('open');
+    $('#sidebar').inert = sidebarMedia.matches && !open;
+    $('#sidebar').setAttribute('aria-hidden', String(sidebarMedia.matches && !open));
+    $('.app-main').inert = open;
+    $('#sidebar-shade').hidden = !open;
+    $('#mobile-menu').setAttribute('aria-expanded', String(open));
+  }
+  function openSidebar() {
+    finishStroke(); closePopovers();
+    $$('.site-tool-switcher').forEach(menu => { menu.open = false; });
+    $('#sidebar').classList.add('open'); syncSidebar(); $('#close-sidebar').focus();
+  }
+  function closeSidebar(returnFocus = false) {
+    const wasOpen = $('#sidebar').classList.contains('open');
+    $('#sidebar').classList.remove('open'); syncSidebar();
+    if (returnFocus && wasOpen) $('#mobile-menu').focus();
+  }
   function confirmAction(title, description, action) {
     return new Promise(resolve => {
       const dialog = $('#confirm-dialog');
@@ -402,7 +454,7 @@
       try { state = validNotebook(stored); savedTime = state.updatedAt; }
       catch { toast('保存されたノートを読み込めませんでした。バックアップから読み込めます。', true); }
     }
-    renderPage(); resizePaper();
+    renderPage(); resizePaper(); updateToolUI(); syncSidebar();
     new ResizeObserver(resizePaper).observe($('#workspace'));
     canvas.addEventListener('pointerdown', startStroke);
     canvas.addEventListener('pointermove', moveStroke);
@@ -419,6 +471,7 @@
     $('#export-toggle').addEventListener('click', () => togglePopover('export'));
     document.addEventListener('click', e => { if (!e.target.closest('.popover-anchor')) closePopovers(); });
     $('#undo').addEventListener('click', undo); $('#redo').addEventListener('click', redo);
+    $('#pan-toggle').addEventListener('click', () => setPanMode(!panMode));
     $('#add-page').addEventListener('click', () => {
       finishStroke();
       if (state.pages.length >= 200) { toast('ページは200枚までです。バックアップを保存して整理してください。', true); return; }
@@ -471,15 +524,24 @@
     });
     $('#help').addEventListener('click', () => { closeSidebar(); $('#help-dialog').showModal(); });
     $('#close-help').addEventListener('click', () => $('#help-dialog').close());
-    $('#mobile-menu').addEventListener('click', () => { $('#sidebar').classList.toggle('open'); $('#sidebar-shade').hidden = !$('#sidebar').classList.contains('open'); });
-    $('#sidebar-shade').addEventListener('click', closeSidebar);
+    $('#mobile-menu').addEventListener('click', openSidebar);
+    $('#close-sidebar').addEventListener('click', () => closeSidebar(true));
+    $('#sidebar-shade').addEventListener('click', () => closeSidebar(true));
+    sidebarMedia.addEventListener('change', () => { closeSidebar(); });
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { closePopovers(); closeSidebar(); }
+      if (e.key === 'Escape') { closePopovers(); closeSidebar(true); }
+      if (e.key === 'Tab' && sidebarMedia.matches && $('#sidebar').classList.contains('open')) {
+        const focusable = [...$('#sidebar').querySelectorAll('a[href],button:not(:disabled),[tabindex="0"]')];
+        const first = focusable[0], last = focusable.at(-1);
+        if (e.shiftKey && e.target === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && e.target === last) { e.preventDefault(); first.focus(); }
+      }
       if (e.target.closest('input,textarea,select,[contenteditable="true"]') || $('dialog[open]')) return;
       const key = e.key.toLowerCase();
       if ((e.ctrlKey || e.metaKey) && key === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
       else if ((e.ctrlKey || e.metaKey) && key === 'y') { e.preventDefault(); redo(); }
       else if (!e.ctrlKey && !e.metaKey && !e.altKey && ['p', 'h', 'e'].includes(key)) setTool({p: 'pen', h: 'marker', e: 'eraser'}[key]);
+      else if (!e.ctrlKey && !e.metaKey && !e.altKey && key === 'v') { e.preventDefault(); setPanMode(!panMode); }
     });
     document.addEventListener('visibilitychange', () => { if (document.hidden) { finishStroke(); save(); } });
     window.addEventListener('beforeunload', () => {

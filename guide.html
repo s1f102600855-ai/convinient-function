@@ -18,9 +18,16 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="style.css?v=20261207-content">
   <link rel="stylesheet" href="content.css?v=20261207-content">
+  <link rel="stylesheet" href="navigation.css?v=20261210-mobile">
+  <script src="navigation.js?v=20261210-mobile" defer></script>
 </head>
 <body class="content-page">
   <a class="skip-link" href="#main-content">本文へ移動</a>
+  <nav class="site-access-nav" aria-label="ページの移動">
+    <a class="site-home-link" href="./" aria-label="便利サイトのホームへ">← ホーム</a>
+    <span class="site-access-current">使い方ガイド</span>
+    <details class="site-tool-switcher"><summary>ツール一覧</summary><div class="site-tool-panel"><p class="site-tool-heading">ツールを開く</p><div class="site-tool-links"><a href="./">ホーム</a><a href="memo/">メモ帳</a><a href="handwriting/">手書きノート</a><a href="calendar.html">カレンダー</a><a href="pdf-to-jpeg.html">PDFをJPEGに変換</a><a href="code-editor.html">Webコードエディター</a><a href="python-editor.html">Pythonエディター</a><a href="python-learning.html">Python学習</a><a href="python-quiz.html">Python小テスト</a></div><p class="site-tool-heading">使い方・サイト情報</p><div class="site-tool-links"><a href="guide.html" aria-current="page">使い方ガイド</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a><a href="privacy.html">プライバシー</a></div></div></details>
+  </nav>
   <header class="site-header compact">
     <nav class="site-nav" aria-label="主要ナビゲーション">
       <a href="./">ホーム</a><a href="memo/">メモ帳</a><a href="handwriting/">手書きノート</a><a href="calendar.html">カレンダー</a><a href="pdf-to-jpeg.html">PDFをJPEGに変換</a><a href="code-editor.html">Webコードエディター</a><a href="python-editor.html">Pythonエディター</a>
@@ -35,7 +42,7 @@
   </header>
   <main id="main-content" class="content-main editorial-main">
 
-    <p class="article-meta">便利サイト運営者 / 更新日 <time datetime="2026-12-07">2026年12月7日</time></p>
+    <p class="article-meta">便利サイト運営者 / 更新日 <time datetime="2026-12-10">2026年12月10日</time></p>
     <nav class="text-section guide-contents" aria-label="このガイドの目次"><h2>目的に合わせて読む</h2><ol><li><a href="#choose">ツールの選び方</a></li><li><a href="#backup">メモの保存とバックアップ</a></li><li><a href="#handwriting">手書きノート</a></li><li><a href="#pdf">PDF変換の設定</a></li><li><a href="#web-code">Webコードを試す</a></li><li><a href="#python">Pythonを動かす</a></li><li><a href="#calendar">予定を管理する</a></li><li><a href="#troubleshooting">困ったとき</a></li></ol></nav>
     <section class="text-section" id="choose"><h2>1. ツールの選び方</h2><p>文字で残すか、手で描くか、ファイルに書き出すかで使うツールを選びます。「保存」はツールによって意味が異なるため、作業を始めるときに保存先も確認してください。</p>
       <div class="table-scroll" role="region" aria-label="ツールの選び方の表" tabindex="0"><table><caption>目的と保存方法の対応</caption><thead><tr><th scope="col">したいこと</th><th scope="col">使うツール</th><th scope="col">手元に残す方法</th></tr></thead><tbody>
@@ -49,7 +56,8 @@
     </section>
     <section class="text-section" id="handwriting"><h2>3. マウスで書く手書きノート</h2><ol><li><a href="handwriting/">手書きノート</a>を開き、ペンの色と線の太さを選びます。</li><li>紙の上でマウスを押したまま動かすと書けます。マーカーは半透明の線、消しゴムは書いた線を消す道具です。</li><li>「新しいページ」でページを増やし、上部のページ名を変えて整理します。用紙はドット・方眼・横罫線・無地から選べます。</li><li>「書き出す」から、このページのPNG画像、または全ページのバックアップを保存します。</li></ol>
       <p>画像として人に渡すときはPNG、別の端末でも編集を続けるときは「ノートをバックアップ」を選びます。バックアップの読込はページの追加になります。元に戻す・やり直すの操作履歴は、ページを再読み込みすると引き継がれません。</p>
-      <p class="guide-tip">ショートカット：<kbd>P</kbd> ペン、<kbd>H</kbd> マーカー、<kbd>E</kbd> 消しゴム、<kbd>Ctrl / ⌘ + Z</kbd> 元に戻す。</p>
+      <p>スマホでは「ページ」からページ一覧を開きます。用紙を拡大して見たい部分を動かすときは、下部の「用紙を移動」を押してドラッグしてください。「描画に戻る」またはペンなどの道具を選ぶと、また書けます。ほかのページへは、上部の「ホーム」「ツール一覧」から移動できます。</p>
+      <p class="guide-tip">ショートカット：<kbd>P</kbd> ペン、<kbd>H</kbd> マーカー、<kbd>E</kbd> 消しゴム、<kbd>V</kbd> 用紙の移動・描画を切り替え、<kbd>Ctrl / ⌘ + Z</kbd> 元に戻す。</p>
     </section>
     <section class="text-section" id="pdf"><h2>4. PDFをJPEGにする：画質と解像度の選び方</h2><p><a href="pdf-to-jpeg.html">PDFをJPEGに変換</a>でファイルを選択すると、各ページを1枚ずつJPEG画像にできます。対応するファイルは50MB以下、80ページまでです。元のPDFは上書きしません。</p>
       <ol><li>「PDFファイルを選択」またはドラッグ＆ドロップで読み込みます。</li><li>初めは既定の「高画質」「標準」の組み合わせで変換します。</li><li>作成された画像を拡大して、文字や図の細い線が読めるか確認します。</li><li>各ページの「ダウンロード」、または「すべてダウンロード」でファイルを保管します。</li></ol>

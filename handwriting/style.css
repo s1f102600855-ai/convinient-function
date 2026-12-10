@@ -16,3 +16,115 @@
 :root{--green:#0f766e;--green-soft:#e5f2ee}.back-to-site{display:block;color:#7c9181;font-size:10px;margin-top:18px}.back-to-site:hover,.breadcrumb:hover{color:var(--green)}
 
 .notebook-site-links{display:flex;flex-wrap:wrap;gap:9px 12px;margin-top:18px;font-size:10px;color:#698271;line-height:1.7}.notebook-site-links a:hover{text-decoration:underline}
+
+/* Keep drawing and page navigation usable on small touch screens. */
+.sidebar-close{display:none}
+.pan-toggle{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:7px 12px;border:1px solid #cfdbd0;border-radius:7px;color:#426951;background:#fff;font-size:12px;letter-spacing:0;white-space:nowrap}
+.pan-toggle .icon{width:17px;height:17px}
+.pan-toggle:hover,.pan-toggle[aria-pressed="true"]{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.editor-footer{gap:8px;min-height:50px}
+dialog{max-height:calc(100dvh - 32px);overflow-y:auto}
+.dialog-close{width:44px;height:44px}
+@media(max-width:800px), (max-width:1024px) and (max-height:500px){
+  :root{--sidebar:0px}
+  .sidebar{z-index:100;height:100dvh;width:280px;max-width:calc(100vw - 32px);padding:20px 16px max(16px,env(safe-area-inset-bottom));overflow-y:auto;transform:translateX(-100%);transition:none}
+  .sidebar.open{transform:translateX(0)}
+  .sidebar-shade{z-index:90}
+  .sidebar-close{display:flex;position:absolute;top:8px;right:8px;width:44px;height:44px}
+  .sidebar .brand{margin:0 42px 24px 2px;font-size:19px;gap:8px}
+  .sidebar .brand-light{font-size:16px}
+  .sidebar .brand-mark{width:32px;height:36px}
+  .sidebar .brand small{font-size:6px;letter-spacing:1.1px}
+  .sidebar .add-page{min-height:44px;margin:14px 0}
+  .sidebar .page-list{min-height:100px}
+  .sidebar-bottom{padding-top:10px}
+  .sidebar-bottom p{display:none}
+  .help-button{min-height:44px;font-size:12px}
+  .notebook-site-links{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;margin-top:6px;font-size:11px}
+  .notebook-site-links a,.back-to-site{display:flex;align-items:center;min-height:44px}
+  .back-to-site{margin-top:4px;font-size:12px}
+  .page-item{padding-right:44px}
+  .page-delete{width:40px;height:44px;right:2px;bottom:18px;opacity:1}
+  .page-delete .icon{width:18px;height:18px}
+  .topbar{height:56px;min-height:56px;padding:0 10px;gap:6px}
+  .page-heading{flex:1;gap:6px}
+  .mobile-menu{display:flex;width:auto;min-width:72px;height:44px;gap:5px;padding:0 6px;font-size:12px;flex-shrink:0}
+  .mobile-menu .icon{width:19px;height:19px}
+  .page-title{flex:1;width:0;min-width:0;min-height:44px;font-size:16px;padding:6px 4px}
+  .header-actions{flex-shrink:0;gap:5px}
+  .save-state span{display:none}
+  .export-button{min-height:44px;padding:8px;font-size:11px;gap:5px}
+  .export-button .small{display:none}
+  .export-menu{width:min(270px,calc(100vw - 24px))}
+  .export-menu button{min-height:52px;font-size:13px}
+  .export-menu small{font-size:11px}
+  .editor{padding:10px 10px 0}
+  .editor-intro{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0}
+  .editor-intro .eyebrow{display:none}
+  .toolbar{display:grid;grid-template-columns:minmax(132px,1fr) 44px 88px;gap:8px;padding:8px;min-height:114px;flex-shrink:0}
+  .toolbar-divider{display:none}
+  .drawing-tools{grid-column:1;grid-row:1;gap:0}
+  .tool-button{justify-content:center;padding:10px;width:44px;height:44px;flex-shrink:0}
+  .tool-button>span{display:none}
+  .tool-button .icon{width:20px;height:20px}
+  .toolbar>.popover-anchor{grid-column:2;grid-row:1}
+  .width-button{justify-content:center;min-width:44px;width:44px;height:44px;padding:10px;gap:5px;border:1px solid var(--line);border-radius:6px}
+  .width-button>#width-label{display:none}
+  .width-button .small{width:12px;margin:0}
+  .history-tools{grid-column:3;grid-row:1;gap:0;margin:0}
+  .history-tools .icon-button{width:44px;height:44px}
+  .history-tools .icon{width:20px;height:20px}
+  .colors{grid-column:1/-1;grid-row:2;gap:2px;justify-content:space-between}
+  .color-swatch,.custom-color{width:44px;height:44px;border:11px solid #fff}
+  .color-swatch:hover{transform:none}
+  .custom-color input{inset:-11px;width:44px;height:44px}
+  .width-menu{left:50%;right:auto;transform:translateX(-50%);width:230px}
+  .width-menu input{min-height:36px;margin:12px 0}
+  .width-menu label{font-size:13px}
+  .width-presets{gap:4px}
+  .width-presets button{height:44px}
+  .paper-controls{margin:6px 0;gap:4px;min-height:40px;flex-shrink:0}
+  .paper-options{gap:0}
+  .paper-options>.icon,.paper-options label,.control-divider{display:none}
+  .paper-options select{width:90px;min-height:40px;font-size:16px;padding:4px}
+  .right-controls{gap:4px}
+  .clear-button{width:40px;height:40px;justify-content:center}
+  .clear-button span{display:none}
+  .clear-button .icon{width:19px;height:19px}
+  .zoom-button{width:40px;height:40px;font-size:19px}
+  #zoom{width:84px;min-height:40px;font-size:16px;padding:4px 0}
+  .paper-wrap{margin:16px auto 24px}
+  .editor-footer{min-height:52px;font-size:10px;gap:6px;padding-bottom:env(safe-area-inset-bottom);flex-shrink:0;letter-spacing:0}
+  .editor-footer>span{gap:5px}
+  .drawing-tip{display:none}
+  .pan-toggle{min-height:44px;padding:6px 9px;font-size:12px;gap:4px}
+  .editor-footer>span:last-child{font-size:9px;letter-spacing:.3px}
+  dialog{padding:25px 20px}
+}
+@media(max-width:360px){
+  .editor{padding-right:8px;padding-left:8px}
+  .toolbar{gap:6px;padding:6px}
+  .paper-options select{width:78px}
+  .editor-footer{gap:4px}
+  .editor-footer .live-dot{display:none}
+  .pan-toggle{padding-right:7px;padding-left:7px;font-size:11px}
+  .editor-footer>span:last-child{font-size:8px}
+}
+@media(max-width:1024px) and (max-height:500px){
+  .sidebar{padding-top:14px}
+  .sidebar .brand{margin-bottom:12px}
+  .sidebar-bottom .privacy-note,.notebook-site-links{display:none}
+  .sidebar-bottom{display:flex;flex-wrap:wrap;padding-top:4px;gap:0 8px}
+  .sidebar-bottom .back-to-site{margin:0}
+  .topbar{height:48px;min-height:48px}
+  .editor{padding-top:6px}
+  .editor-footer{min-height:46px}
+}
+@media(min-width:680px) and (max-width:1024px) and (max-height:500px){
+  .toolbar{grid-template-columns:132px minmax(264px,1fr) 44px 88px;min-height:62px}
+  .drawing-tools{grid-column:1;grid-row:1}
+  .colors{grid-column:2;grid-row:1}
+  .toolbar>.popover-anchor{grid-column:3;grid-row:1}
+  .history-tools{grid-column:4;grid-row:1}
+  .width-menu{left:auto;right:0;transform:none}
+}
