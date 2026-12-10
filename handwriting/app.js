@@ -370,12 +370,12 @@
     $('#sidebar').inert = sidebarMedia.matches && !open;
     $('#sidebar').setAttribute('aria-hidden', String(sidebarMedia.matches && !open));
     $('.app-main').inert = open;
+    $('.site-navigation').inert = open;
     $('#sidebar-shade').hidden = !open;
     $('#mobile-menu').setAttribute('aria-expanded', String(open));
   }
   function openSidebar() {
     finishStroke(); closePopovers();
-    $$('.site-tool-switcher').forEach(menu => { menu.open = false; });
     $('#sidebar').classList.add('open'); syncSidebar(); $('#close-sidebar').focus();
   }
   function closeSidebar(returnFocus = false) {

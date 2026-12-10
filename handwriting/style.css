@@ -128,3 +128,18 @@ dialog{max-height:calc(100dvh - 32px);overflow-y:auto}
   .history-tools{grid-column:4;grid-row:1}
   .width-menu{left:auto;right:0;transform:none}
 }
+
+/* Match the site's white panels, teal accents and neutral text. */
+.handwriting-page{--ink:#18202a;--muted:#607080;--line:#d7dee8;--green:#0f766e;--green-soft:#d9f3ee;color:var(--ink);background:#f4f6f8;font-family:"Segoe UI","Yu Gothic UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+.handwriting-page .sidebar,.handwriting-page .topbar{background:#fff}
+.handwriting-page .topbar{border-color:var(--line)}
+.handwriting-page .editor-intro h1{font-size:32px;line-height:1.25;letter-spacing:0;font-weight:700;margin-top:6px}
+.handwriting-page .editor-intro .eyebrow{font-size:13px;letter-spacing:0;font-weight:700;color:var(--muted)}
+.handwriting-page .brand small,.handwriting-page .notebook-label,.handwriting-page .save-state,.handwriting-page .paper-controls,.handwriting-page .editor-footer{color:var(--muted)}
+.handwriting-page .page-item.active{background:var(--green-soft);border-color:#b8dfd6}
+.handwriting-page .page-item.active .page-item-title{color:#115e59}
+.handwriting-page .add-page{color:#115e59;border-color:#a9d3cb;background:#f2faf7}
+.handwriting-page .workspace{background:#edf1f5;border-color:var(--line)}
+.handwriting-page .toolbar{border-radius:8px;border-color:var(--line)}
+.handwriting-page .pan-toggle{border-color:var(--line);color:#115e59}
+.handwriting-page .save-state.error{color:#b42318}

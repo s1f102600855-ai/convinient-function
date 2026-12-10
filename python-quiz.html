@@ -54,18 +54,13 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="navigation.css?v=20261210-mobile">
-  <script src="navigation.js?v=20261210-mobile" defer></script>
+  <link rel="stylesheet" href="navigation.css?v=20261210-header">
+  <script src="navigation.js?v=20261210-header" defer></script>
 </head>
 <body class="tool-page python-learning-page python-quiz-page">
   <a class="skip-link" href="#main-content">本文へ移動</a>
-  <nav class="site-access-nav" aria-label="ページの移動">
-    <a class="site-home-link" href="./" aria-label="便利サイトのホームへ">← ホーム</a>
-    <span class="site-access-current">Python小テスト</span>
-    <details class="site-tool-switcher"><summary>ツール一覧</summary><div class="site-tool-panel"><p class="site-tool-heading">ツールを開く</p><div class="site-tool-links"><a href="./">ホーム</a><a href="memo/">メモ帳</a><a href="handwriting/">手書きノート</a><a href="calendar.html">カレンダー</a><a href="pdf-to-jpeg.html">PDFをJPEGに変換</a><a href="code-editor.html">Webコードエディター</a><a href="python-editor.html">Pythonエディター</a><a href="python-learning.html">Python学習</a><a href="python-quiz.html" aria-current="page">Python小テスト</a></div><p class="site-tool-heading">使い方・サイト情報</p><div class="site-tool-links"><a href="guide.html">使い方ガイド</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a><a href="privacy.html">プライバシー</a></div></div></details>
-  </nav>
-  <header class="site-header compact">
-    <nav class="site-nav" aria-label="主要ナビゲーション">
+  <header class="site-navigation">
+    <nav class="site-tool-nav" aria-label="主要ナビゲーション">
       <a href="./">ホーム</a>
       <a href="memo/">メモ帳</a>
       <a href="handwriting/">手書きノート</a>
@@ -73,13 +68,18 @@
       <a href="pdf-to-jpeg.html">PDFをJPEGに変換</a>
       <a href="code-editor.html">Webコードエディター</a>
       <a href="python-editor.html">Pythonエディター</a>
+      <a href="python-learning.html">Python学習</a>
+      <a href="python-quiz.html" aria-current="page">Python小テスト</a>
     </nav>
-    <nav class="site-info-nav" aria-label="サイト情報">
+    <nav class="site-secondary-nav" aria-label="サイト情報">
       <a href="guide.html">使い方ガイド</a>
       <a href="about.html">このサイトについて</a>
       <a href="contact.html">お問い合わせ</a>
       <a href="privacy.html">プライバシー</a>
     </nav>
+  </header>
+
+  <header class="site-header compact">
 
     <div class="site-heading">
       <p class="eyebrow">Python quiz</p>
@@ -1826,7 +1826,6 @@ print(re.search(pattern, "Good job :-D") is not None)</code></pre>
     <template id="sample-set-check4"># 問題1 条件分岐
 # check4(x) を定義してください。
 
-
 print(check4(24))
 print(check4(18))
 print(check4(16))
@@ -1836,7 +1835,6 @@ print(check4(22))</template>
     <template id="sample-set-count4"># 問題2 リストと文字数
 # count4(words) を定義してください。
 
-
 print(count4(['book', 'apple', 'desk']))
 print(count4(['pen', 'tree', 'blue', 'orange']))
 print(count4(['dog', 'cat', 'banana']))
@@ -1844,7 +1842,6 @@ print(count4(['game', 'play', 'read']))</template>
 
     <template id="sample-set-check-scores"># 問題3 すべての要素を確認
 # check_scores(scores) を定義してください。
-
 
 print(check_scores([80, 75, 90]))
 print(check_scores([60, 60, 60]))
@@ -1855,7 +1852,6 @@ print(check_scores([100, 85, 59]))</template>
 # has_code(s) を定義してください。
 import re
 
-
 print(has_code('My code is A12b.'))
 print(has_code('Z99x is available'))
 print(has_code('a12b'))
@@ -1865,7 +1861,6 @@ print(has_code('No code here'))</template>
 
     <template id="sample-set-product"># 問題5 クラス
 # Product クラスを定義してください。
-
 
 product1 = Product('pen', 120, 5)
 product2 = Product('notebook', 300, 2)
@@ -1882,7 +1877,6 @@ print(product2.stock)</template>
     <template id="sample-similar-check5"># 類題1 条件分岐
 # check5(x) を定義してください。
 
-
 print(check5(35))
 print(check5(25))
 print(check5(30))
@@ -1892,7 +1886,6 @@ print(check5(50))</template>
     <template id="sample-similar-count5-words"># 類題2 リストと文字数
 # count5_words(words) を定義してください。
 
-
 print(count5_words(['apple', 'pen', 'grape']))
 print(count5_words(['train', 'bus', 'plane', 'ship']))
 print(count5_words(['red', 'blue', 'green']))
@@ -1900,7 +1893,6 @@ print(count5_words(['light', 'sound', 'music']))</template>
 
     <template id="sample-similar-check-scores70"># 類題3 すべての要素を確認
 # check_scores70(scores) を定義してください。
-
 
 print(check_scores70([70, 75, 90]))
 print(check_scores70([80, 69, 100]))
@@ -1911,7 +1903,6 @@ print(check_scores70([100, 70, 69]))</template>
 # has_code2(s) を定義してください。
 import re
 
-
 print(has_code2('code a123Z found'))
 print(has_code2('m007Q is ready'))
 print(has_code2('A123z'))
@@ -1921,7 +1912,6 @@ print(has_code2('none'))</template>
 
     <template id="sample-similar-book"># 類題5 クラス
 # Book クラスを定義してください。
-
 
 book1 = Book('Python入門', 180, 1)
 book2 = Book('Web基礎', 220, 3)

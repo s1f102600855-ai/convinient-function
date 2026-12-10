@@ -15,15 +15,35 @@
   <meta property="og:site_name" content="便利サイト">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=20261210-mobile">
-  <script src="./app.js?v=20261210-mobile" defer></script>
+  <link rel="stylesheet" href="./style.css?v=20261210-header">
+  <script src="./app.js?v=20261210-header" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebApplication","name":"手書きノート","url":"https://convenientfunction.com/handwriting/","applicationCategory":"ProductivityApplication","operatingSystem":"Any","inLanguage":"ja","description":"マウスで文字や図を書き、ブラウザー内に自動保存できる無料ノート。","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
   </script>
-  <link rel="stylesheet" href="../navigation.css?v=20261210-mobile">
-  <script src="../navigation.js?v=20261210-mobile" defer></script>
+  <link rel="stylesheet" href="../navigation.css?v=20261210-header">
+  <script src="../navigation.js?v=20261210-header" defer></script>
 </head>
-<body>
+<body class="handwriting-page">
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+  <header class="site-navigation">
+    <nav class="site-tool-nav" aria-label="主要ナビゲーション">
+      <a href="../">ホーム</a>
+      <a href="../memo/">メモ帳</a>
+      <a href="../handwriting/" aria-current="page">手書きノート</a>
+      <a href="../calendar.html">カレンダー</a>
+      <a href="../pdf-to-jpeg.html">PDFをJPEGに変換</a>
+      <a href="../code-editor.html">Webコードエディター</a>
+      <a href="../python-editor.html">Pythonエディター</a>
+      <a href="../python-learning.html">Python学習</a>
+      <a href="../python-quiz.html">Python小テスト</a>
+    </nav>
+    <nav class="site-secondary-nav" aria-label="サイト情報">
+      <a href="../guide.html">使い方ガイド</a>
+      <a href="../about.html">このサイトについて</a>
+      <a href="../contact.html">お問い合わせ</a>
+      <a href="../privacy.html">プライバシー</a>
+    </nav>
+  </header>
   <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
     <symbol id="i-pen" viewBox="0 0 24 24"><path d="m16 3 5 5L8 21H3v-5L16 3ZM13 6l5 5M3 21l5-1-4-4"/></symbol>
     <symbol id="i-marker" viewBox="0 0 24 24"><path d="m14 3 7 7-9 9-7-7 9-9ZM5 12l-2 5 4 4 5-2M3 21h7M12 5l7 7"/></symbol>
@@ -56,19 +76,15 @@
   </aside>
   <button class="sidebar-shade" id="sidebar-shade" aria-label="ページ一覧を閉じる" tabindex="-1" hidden></button>
 
-  <main class="app-main">
-  <nav class="site-access-nav site-access-nav--notebook" aria-label="ページの移動">
-    <a class="site-home-link" href="../" aria-label="便利サイトのホームへ">← ホーム</a>
-    <span class="site-access-current">手書きノート</span>
-    <details class="site-tool-switcher"><summary>ツール一覧</summary><div class="site-tool-panel"><p class="site-tool-heading">ツールを開く</p><div class="site-tool-links"><a href="../">ホーム</a><a href="../memo/">メモ帳</a><a href="../handwriting/" aria-current="page">手書きノート</a><a href="../calendar.html">カレンダー</a><a href="../pdf-to-jpeg.html">PDFをJPEGに変換</a><a href="../code-editor.html">Webコードエディター</a><a href="../python-editor.html">Pythonエディター</a><a href="../python-learning.html">Python学習</a><a href="../python-quiz.html">Python小テスト</a></div><p class="site-tool-heading">使い方・サイト情報</p><div class="site-tool-links"><a href="../guide.html">使い方ガイド</a><a href="../about.html">このサイトについて</a><a href="../contact.html">お問い合わせ</a><a href="../privacy.html">プライバシー</a></div></div></details>
-  </nav>
+  <main class="app-main" id="main-content">
+
     <header class="topbar">
-      <div class="page-heading"><button class="icon-button mobile-menu" id="mobile-menu" aria-label="ページ一覧を開く" aria-expanded="false" aria-controls="sidebar"><svg class="icon"><use href="#i-menu"/></svg><span>ページ</span></button><a class="breadcrumb" href="../">便利サイト</a><span class="breadcrumb-slash">/</span><input id="page-title" class="page-title" aria-label="ページの名前" maxlength="60" value="はじめのページ"></div>
+      <div class="page-heading"><button class="icon-button mobile-menu" id="mobile-menu" aria-label="ページ一覧を開く" aria-expanded="false" aria-controls="sidebar"><svg class="icon"><use href="#i-menu"/></svg><span>ページ</span></button><input id="page-title" class="page-title" aria-label="ページの名前" maxlength="60" value="はじめのページ"></div>
       <div class="header-actions"><span class="save-state" id="save-state" role="status"><svg class="icon"><use href="#i-check"/></svg><span>保存しました</span></span><div class="popover-anchor"><button class="export-button" id="export-toggle" aria-expanded="false" aria-controls="export-menu"><svg class="icon"><use href="#i-download"/></svg><span>書き出す</span><svg class="icon small"><use href="#i-chevron"/></svg></button><div class="popover export-menu" id="export-menu" hidden><button id="export-png"><svg class="icon"><use href="#i-download"/></svg><span>このページをPNGで保存<small>紙の背景を含む画像</small></span></button><button id="export-json"><svg class="icon"><use href="#i-book"/></svg><span>ノートをバックアップ<small>すべてのページを保存</small></span></button><button id="import-json"><svg class="icon"><use href="#i-upload"/></svg><span>バックアップを読み込む<small>ノートにページを追加</small></span></button></div></div></div>
     </header>
 
     <section class="editor" aria-label="手書きノートエディター">
-      <div class="editor-intro"><div><a class="eyebrow" href="../">便利サイト / 手書きノート</a><h1>思いついたことを、そのまま。</h1></div><span class="intro-note"><svg class="icon"><use href="#i-spark"/></svg>うまく書かなくて、大丈夫。</span></div>
+      <div class="editor-intro"><div><span class="eyebrow">Handwriting note</span><h1>手書きノート</h1></div><span class="intro-note"><svg class="icon"><use href="#i-spark"/></svg>うまく書かなくて、大丈夫。</span></div>
       <div class="toolbar" role="toolbar" aria-label="描画ツール">
         <div class="tool-group drawing-tools"><button class="tool-button active" data-tool="pen" aria-label="ペン (P)" aria-pressed="true" title="ペン (P)"><svg class="icon"><use href="#i-pen"/></svg><span>ペン</span></button><button class="tool-button" data-tool="marker" aria-label="マーカー (H)" aria-pressed="false" title="マーカー (H)"><svg class="icon"><use href="#i-marker"/></svg><span>マーカー</span></button><button class="tool-button" data-tool="eraser" aria-label="消しゴム (E)" aria-pressed="false" title="消しゴム (E)"><svg class="icon"><use href="#i-eraser"/></svg><span>消しゴム</span></button></div>
         <span class="toolbar-divider"></span>
@@ -88,6 +104,6 @@
   <div class="toast" id="toast" role="status" hidden></div>
   <input id="import-file" type="file" accept="application/json,.json" hidden>
   <dialog id="confirm-dialog"><form method="dialog"><div class="dialog-icon"><svg class="icon"><use href="#i-trash"/></svg></div><h2 id="confirm-title"></h2><p id="confirm-description"></p><div class="dialog-actions"><button value="cancel" class="secondary-button">キャンセル</button><button value="confirm" class="danger-button" id="confirm-action">消去する</button></div></form></dialog>
-  <dialog id="help-dialog"><button class="dialog-close icon-button" id="close-help" aria-label="閉じる"><svg class="icon"><use href="#i-close"/></svg></button><span class="eyebrow">MAKE YOURSELF AT HOME</span><h2>気軽に、書いてみましょう。</h2><p>紙の上でマウスを押したまま動かすと書けます。<br>タッチ操作やペンタブレットにも対応しています。</p><p>拡大した用紙は、下部の「用紙を移動」を押してドラッグすると動かせます。上部の「ホーム」「ツール一覧」から、ほかのツールへ移動できます。スマホでは「ページ」からページ一覧を開きます。</p><div class="shortcut-list"><span>ペン</span><kbd>P</kbd><span>マーカー</span><kbd>H</kbd><span>消しゴム</span><kbd>E</kbd><span>用紙の移動・描画を切り替え</span><kbd>V</kbd><span>元に戻す</span><kbd>Ctrl / ⌘ + Z</kbd><span>やり直す</span><kbd>Ctrl / ⌘ + Shift + Z</kbd></div><div class="storage-explanation">ノートは、この端末・ブラウザー内に自動保存されます。別の端末への移動や、大切なノートの保管には「書き出す → ノートをバックアップ」をお使いください。ブラウザーのデータを削除するとノートも消去されます。</div></dialog>
+  <dialog id="help-dialog"><button class="dialog-close icon-button" id="close-help" aria-label="閉じる"><svg class="icon"><use href="#i-close"/></svg></button><span class="eyebrow">MAKE YOURSELF AT HOME</span><h2>気軽に、書いてみましょう。</h2><p>紙の上でマウスを押したまま動かすと書けます。<br>タッチ操作やペンタブレットにも対応しています。</p><p>拡大した用紙は、下部の「用紙を移動」を押してドラッグすると動かせます。上部に並ぶツール名から、ほかのページへ移動できます。スマホではリンクの列を横にスクロールできます。スマホでは「ページ」からページ一覧を開きます。</p><div class="shortcut-list"><span>ペン</span><kbd>P</kbd><span>マーカー</span><kbd>H</kbd><span>消しゴム</span><kbd>E</kbd><span>用紙の移動・描画を切り替え</span><kbd>V</kbd><span>元に戻す</span><kbd>Ctrl / ⌘ + Z</kbd><span>やり直す</span><kbd>Ctrl / ⌘ + Shift + Z</kbd></div><div class="storage-explanation">ノートは、この端末・ブラウザー内に自動保存されます。別の端末への移動や、大切なノートの保管には「書き出す → ノートをバックアップ」をお使いください。ブラウザーのデータを削除するとノートも消去されます。</div></dialog>
 </body>
 </html>
